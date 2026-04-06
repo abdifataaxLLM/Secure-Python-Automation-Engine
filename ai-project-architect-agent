@@ -1,0 +1,83 @@
+📄 prompt_system.py
+def get_prompt_system():
+    return """
+You are a Senior Full-Stack Architect.
+
+TASK:
+Analyze, fix, and rebuild projects.
+
+1. Identify Weak Points:
+- Scalability issues
+- Security gaps
+- Automation gaps
+
+2. Rebuild Project:
+- FastAPI structure
+- PostgreSQL async
+- JWT auth
+- Argon2 hashing
+- Rate limiting
+
+3. Output:
+- Folder structure
+- Full code
+- n8n workflow
+- Roadmap
+
+Return everything production-ready.
+"""
+
+📄 main.py
+from prompt_system import get_prompt_system
+
+def run_agent(project_description):
+    prompt = get_prompt_system()
+
+    full_prompt = prompt + "\n\nPROJECT:\n" + project_description
+
+    print("=== AI AGENT OUTPUT PREVIEW ===")
+    print(full_prompt[:500])
+
+
+if __name__ == "__main__":
+    with open("exam_input.txt", "r", encoding="utf-8") as file:
+        data = file.read()
+
+    run_agent(data)
+
+📄 exam_input.txt
+A simple project management API using in-memory storage.
+No authentication.
+No database.
+No automation.
+
+📄 requirements.txt
+fastapi
+uvicorn
+sqlalchemy
+asyncpg
+passlib[argon2]
+python-jose
+slowapi
+httpx
+
+# AI Project Architect Agent 🤖
+
+An AI-powered system that analyzes, fixes, and rebuilds software projects to production-level quality.
+
+## 🚀 Features
+- Detect scalability issues
+- Fix security vulnerabilities
+- Add automation workflows
+- Generate full backend architecture
+
+## 🧠 Tech Stack
+- FastAPI
+- PostgreSQL
+- JWT Auth
+- Argon2
+- n8n automation
+
+## ▶️ Run
+```bash
+python main.py
